@@ -1,0 +1,128 @@
+\documentclass{article}
+\usepackage{default_notes}
+
+\begin{document}
+\noindent \colorbox{green}{830.16}\\ 
+\begin{align*}
+    P(X=i, Y = j) = \frac{1}{3e^{2}} \frac{1 + i + j}{i! j!}
+\end{align*}
+a/ 
+\begin{align*}
+  P(X=i) &= \sum_{j \in \mathbb{N}}^{} P(X=i, Y=j)\\ 
+         &= \sum_{j=0}^{+\infty}\frac{1}{3e^{2}}\frac{1 + i + j}{i! j!}\\ 
+         &= \frac{1}{3e i!}(i+2)
+\end{align*}
+On a X et Y suivant la même loi \\ 
+\begin{align*}
+    P(X=i)P(Y=j) = \frac{1}{9e^{2} i! j!}(ij + 2i + 2j +4)
+\end{align*}
+\(P(X=0)P(Y=0) \neq P(X=0, Y=0)\)\\ 
+
+\noindent \colorbox{green}{830.20}\\ 
+Soit \(n \in \mathbb{N}, P(X=n) = e^{-\lambda} \frac{\lambda^{n}}{n!}\)\\ 
+\begin{align*}
+  (\mathrm{X pair}) &= \bigcup_{k \in \mathbb{N}} (X = 2k)\\ 
+  P(\mathrm{X pair})&= \sum_{k \in \mathbb{N}}^{} P(X = 2k) \text{ par $\sigma$-additivité}\\ 
+                    &= e^{-\lambda}\sum_{k \in \mathbb{N}}^{} \frac{\lambda^{2k}}{(2k)!}\\ 
+  \Aboxed{P(\mathrm{X pair}) &= e^{-\lambda} ch \lambda}\\ 
+                             &= \frac{1 + e^{-2 \lambda}}{2}
+\end{align*}
+Et P(X impair) + P(X pair) = 1 \\ 
+Donc 
+\begin{align*}
+    P(X impair) = \frac{1-e^{-2 \lambda}}{2}
+\end{align*}
+\noindent \colorbox{green}{830.1}\\ 
+\begin{align*}
+  P(X = k) = e^{-\lambda}\frac{\lambda^{k}}{k!}\\
+  P(Y = n) = e^{-\mu}\frac{\mu^{n}}{n!}\\
+  Z = X+Y\\ 
+  Z(\Omega) = \mathbb{N}
+\end{align*}
+\((X=k)_k\) système complet\\ 
+\begin{align*}
+  P(Z = z) &= \sum_{z \in \mathbb{N}}^{} P(Z = z, X = k)\\ 
+           &= \sum_{k \in \mathbb{N}}^{} P(X = k, Y = z-k)\\ 
+           &= \sum_{k=0}^{+\infty} P(X = k) P(Y = z-k)\\ 
+           &= \sum_{k=0}^{+\infty} e^{-\lambda} \frac{\lambda^{k}}{k!}e^{-\mu}\frac{\mu^{z-k}}{(z-k)!}\\ 
+           &= e^{-\lambda -\mu}\frac{(\lambda + \mu)^{z}}{z!}
+\end{align*}
+
+\noindent \colorbox{green}{830.2}\\
+a/ 
+\begin{align*}
+  P(X > n) &= \sum_{k=n+1}^{+\infty}P(X = k)\\ 
+           &= (1-p)^n
+\end{align*}
+b/ 
+\begin{align*}
+    Z = Min(X,Y)\\ 
+    Z(\Omega) = \mathbb{N}^*
+\end{align*}
+Pour \(n \in \mathbb{N}^*\)
+\begin{align*}
+  \omega \in (Z > n) &\Leftrightarrow Z(\omega) > n\\ 
+                     &\Leftrightarrow X(\omega) > n \text{ et } Y(\omega) > n\\ 
+  (Z > n) &= (X > n)(Y > n)\\ 
+  P(Z>n) &= P(X > n)P(Y > n)\\
+         &= (1-p)^n(1-q)^n\\ 
+  (Z > n-1)&= (Z = n) \cup (Z > n)
+\end{align*}
+Donc 
+\begin{align*}
+  P(Z = n) &= P(Z > n-1) - P(Z > n)\\ 
+    &= (1-p)^{n-1}(1-q)^{n-1}(1-(1-p)(1-q))
+\end{align*}
+
+\noindent \colorbox{green}{830.3}\\ 
+\begin{align*}
+  X \backsim \mathcal{G}(p) \indent X(\Omega) = \mathbb{N}^{*}\\ 
+  Y \backsim \mathcal{G}(q) \indent Y(\Omega) = \mathbb{N}^*\\ 
+  A &= 
+  \begin{pmatrix}
+    X & 1 \\ 0 & Y
+  \end{pmatrix}\\
+  S_p(A) &= \{X, Y\}
+\end{align*}
+* Si \(X (\omega) \neq Y(\omega)\) alors \(A(\omega)\) est diagonalisable \\ 
+* Si \(X(\omega) = Y(\omega)\) alors \(A(\omega)\) n'est pas 
+diagonalisable, sinon \(A(\omega)\) semblable à \(I_2\) donc égale 
+à \(X(\omega) I_2\)
+\begin{align*}
+  (\mathrm{A diagonalisable}) &= (X \neq Y)\\ 
+                              &= \overline{(X=Y)}\\ 
+  P(X=Y) &= P(\bigcup_{k=1}^{+\infty}(X=k, Y= k)) \text{ système complet} \\ 
+         &= \sum_{k=1}^{+\infty} P(X=k, Y=k) \text{$\sigma$-additivité}\\ 
+         &= \sum_{k=1}^{+\infty} P(X=k)P(Y=k) \text{ indépendantes}\\ 
+         &= \frac{pq}{1-(1-p)(1-q)}
+\end{align*}
+
+\noindent \colorbox{green}{830.4}\\ 
+\begin{align*}
+    X(\Omega) = \mathbb{N}
+\end{align*}
+Soit \(k \in \mathbb{N}\), \((N=n)_{n \in \mathbb{N}}\) système complet
+\begin{align*}
+    P(X=k) = \sum_{n \in \mathbb{N}}^{} P(X=k|N=n)P(N=n)
+\end{align*}
+Sachant N = n\\ 
+n électrons sont émis \\ 
+X compte le nombre de succès (efficace) dans la répétition des 
+épreuves de Bernoulli (1 électron) indépendantes et de paramètre p\\ 
+La loi sachant (N=n) de X est \(\mathcal{B}(n,p)\)\\ 
+\begin{align*}
+  P(X=k|N=n) &= 
+    \begin{cases}
+      \binom{n}{k}p^k (1-p)^{n-k} \indent \text{ si } k \leq n\\ 
+      0 \indent \text{ sinon}
+    \end{cases}\\ 
+  P(X=k) &= \sum_{n=k}^{+\infty}\binom{n}{k}p^k (1-p)^{n-k} e^{-\lambda}\frac{\lambda^{n}}{n!}\\ 
+         &= \frac{e^{-\lambda p}}{k!}(\lambda p)^k
+\end{align*}
+
+
+
+
+
+\end{document}
+

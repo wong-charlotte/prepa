@@ -1,0 +1,219 @@
+\documentclass{article}
+\usepackage{default_notes}
+\usepackage{tikz}
+\usetikzlibrary{graphs}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\noindent \colorbox{green}{820.2}\\
+a/ Si beau \(\Rightarrow\) 80 \% beau demain \\
+Si pas beau \(\Rightarrow\) 30 \% pas beau demain \\ 
+\(p_n\) proba beau au même jour 
+\begin{tikzpicture}
+\begin{scope}[every node/.style={circle,thick,draw}]
+    \node (B) at (0,0) {B};
+    \node (M) at (3,0) {M};
+\end{scope}
+
+\begin{scope}[>={Stealth[black]},
+              every node/.style={fill=white,circle},
+              every edge/.style={draw=red,very thick}]
+\path [->] (B) edge[bend right = 50] node {$0.2$} (M);
+\path [->] (M) edge[bend right = 50] node {$0.7$} (B);
+\path [->] (B) edge[bend right = 50] node {$0.8$} (B);
+\path [->] (M) edge[bend right = 50] node {$0.3$} (M);
+
+\end{scope}
+\end{tikzpicture}
+
+
+On note \(B_n\) il fait beau au même jour \\
+On note \(M_n\) il fait mauvais eu même jour\\
+\(P(B_0) = 1\)\\
+
+\noindent
+b/ \(p_0 = 1, p_n = P(B_n)\) \\ 
+\(\{B_{n-1}, M_{n-1}\}\) est un système complet 
+d'évènements par les probas totales \\ 
+\(P(B_n) = P(B_n | B_{n-1})P(B_{n-1}) + P(B_n|M_{n-1})P(M_{n-1})\)\\
+\(P(B_n) = 0.8 \times p_{n-1} + 0.7 (1-p_{n-1})\)\\
+\(
+\begin{cases}
+    p_0 = 1 \\ 
+    p_n = 0.1 \times p_{n-1} + 0.7
+\end{cases}
+\)\\
+c/ équation linéaire 
+\begin{align*}
+\forall n, p_n = \frac{7}{9} + \lambda 0.1^n 
+\end{align*}
+
+\noindent \colorbox{green}{820.1}\\ 
+a/ 
+\begin{align*}
+A_1 &= \emptyset, a_1 = P(A_1) = 0 \\ 
+P_n &= \text{"pile au n-ième lancer"}\\ 
+A_2 &= P_1 \cap P_2 \\ 
+a_2 &= P(A_2) \\ 
+&= P(P_1) \times P(P_2) \text{ par indépendance }\\ 
+a_2 &= p^2\\ 
+A_3 &= F_1 \cap P_2 \cap P_3\\
+a_3&= (1-p)p^2
+\end{align*}
+b/
+\begin{align*}
+F_1, P_1 \cap F_2, P_1 \cap P_2 \text{ est un système complet} 
+\end{align*}
+donc 
+\begin{align*}
+P(A_{n+2}) &= P(A_{n+1}|F_1) + P(A_{n+2}| P_1 \cap F_2)P(P_1 \cap F_2)
++ P(A_{n+2}|P_1 \cap P_2) P(P_1 \cap P_2)\\ 
+a_{n+2} &= a_{n+1}(1-p) 
++ a_n p(1-p) + 0
+\end{align*}
+car sachant \(F_1,\) le rang du premier pile est décalé de 1\\ 
+c/ 
+\begin{align*}
+S &= \sum_{n=1}^{+\infty} a_n = P(\bigcup_{n=1}^{+\infty} A_n) \\ 
+S - a_2 - a_1 &= (S-a_1)(1-p) + S\times p(1-p)\\ 
+S &= 1
+\end{align*}
+
+\noindent \colorbox{green}{820.3}\\
+\begin{align*}
+    p_n = k \frac{(2.1)^{n}}{n!}
+\end{align*}
+\((p_{n})_{n \in \mathbb{N}}\) est une distribution de 
+probabilités : 
+\begin{align*}
+  &\Leftrightarrow \forall n \in \mathbb{N}, p_n \leq 9 \text{ et } 
+  \sum_{n=0}^{+\infty}p_n = 1\\ 
+  &\Leftrightarrow k \geq 0 \text{ et } k = e^{-2.1}
+\end{align*}
+X la va du nb d'enfants \\ 
+\begin{align*}
+    &X(\Omega) = \mathbb{N} \\ 
+    &P(X=n) = e^{-2.1} \frac{(2.1)^{n}}{n!}\\ 
+    &X \backsim \mathcal{P}(2.1)
+\end{align*}
+F la variable aléatoire du nombre de fille\\ 
+On cherche \(P(F \geq 1)\)
+
+\begin{align*}
+  P(F \geq 1) &= 1-P(F = 0)
+\end{align*}
+La famille \((X-n)_{n \in \mathbb{N}}\) est un système complet
+d'évènements\\
+Par la loi des probas totales : 
+\begin{align*}
+  P(F=0) &= \sum_{n=0}^{+\infty} P(F=0|X=n)P(X=n)\\ 
+         &= \sum_{n=0}^{+\infty}\frac{1}{2^{n}} \times e^{-2.1}\frac{(2.1)^{n}}{n!} \\
+         &\text{ car la famille a n enfants donc en supposant les naissances indépendantes on a } 
+         P(F=0|X=n) = \frac{1}{2^{n}}\\ 
+         &= e^{-2.1}e^{1.05}\\ 
+         &= e^{-1.05}\\
+  P(F \geq 1) &= 1-e^{-1.05}
+\end{align*}
+On cherche \(P(X=2|F=1)\)
+\begin{align*}
+  P(X=2, F=1) &= P(X=2|F=1)P(F=1)\\ 
+               &= P(F=1|X=2)P(X=2)\\ 
+  P(X=2 | F=1) &= \frac{P(F=1|X=2)P(X=2)}{P(F=1)}\\ 
+  P(F=1) &= \sum_{n=0}^{+\infty} P(F=1|X=n)P(X=n)\\ 
+         &= \sum_{n=0}^{+\infty} \frac{n}{2^{n}} e^{-2.1}\frac{(2.1)^{n}}{n!}
+         \text{car il y a n configurations de familles possibles avec 1 fille}\\ 
+         &= e^{-2.1} \sum_{n=1}^{+\infty}\frac{(1.05)^{n}}{(n-1)!}\\ 
+         &= 1.05 e^{-1.05}
+\end{align*}
+Par le calcul précédent : 
+\begin{align*}
+  P(F=1|X=2)P(X=2) &= \frac{2}{4} e^{-2.1}\frac{(2.1)^{2}}{2}\\ 
+                   &= \frac{1}{4}e^{-2.1}(2.1)^2\\
+  \text{Donc } P(X=2 | F=1) &= \frac{\frac{1}{4}e^{-2.1}(2.1)^{2}}{1.05 e^{-1.05}}
+\end{align*}
+
+\noindent \colorbox{green}{820.9}\\
+\begin{align*}
+  \omega \in E_a &\Leftrightarrow \omega \in A \cup B \cup C \\ 
+    E_a &= A \cup B \cup C\\ 
+    E_b &= (A \cap \overline{B}) \cup (B \cap \overline{A})\\ 
+    &= (A \cup B) \ (A \cap B) \\ 
+    &= (A \cup B) \cap (\overline{A \cap B})\\ 
+    E_c &= A \cap B \cap \overline{C}\\
+    E_d &= \bigcap_{n \in \mathbb{N}^{*}} A_n \\ 
+    E_e &= \bigcup_{n \in \mathbb{N}^{*}} A_n \\ 
+    \omega \in E_f &\Leftrightarrow \omega \in \bigcap_{n \in \mathbb{N}} \bigcup_{n \leq 2} A_n 
+\end{align*}
+\noindent \colorbox{green}{820.7}\\ 
+X la va de rang du dernier 6 (succès) dans la répétition 
+d'épreuves de Bernoulli (lancer 1 dé) indépendantes et de 
+paramètre \(\frac{1}{6}\)\\ 
+\begin{align*}
+  \text{Donc } &\backsim \mathcal{G}(\frac{1}{6})\\ 
+  P(X=n) &= (\frac{5}{6})^{n-1}\frac{1}{6}
+\end{align*}
+b/ E : "Obtenir un 6"\\ 
+\begin{align*}
+  E &= \bigcup_{n \in \mathbb{N}^{*}}(X=n)\\ 
+  P(E) &= \sum_{n=1}^{+\infty}P(X=n)\\ 
+       &= \sum_{n=1}^{+\infty}(\frac{5}{6})^{n-1}\frac{1}{6} \text{géométrique}\\ 
+       &= 1
+\end{align*}
+c/ Soit F = "Obtient une infinité de 6"\\
+\begin{align*}
+  \omega \in F = \exists N \in \mathbb{N}^{*}, \forall n \leq \mathbb{N}, \omega \in \overline{S_{n}}\\ 
+  \overline{F} - \bigcup_{n \in \mathbb{N}^{*}}(\bigcap)_{\underbrace{n \leq N} \overline{S_{N}}_{G_{N}}}\\ 
+  \text{Montrons que } P(G_N) = 0\\ 
+  P(\bigcap_{n = N}^{K}\overline{S_{n}}) &= \prod_{n=N}^{K} P(\overline{S_{n}}) \text{ par indépendance}\\ 
+                                         &= (\frac{5}{6})^{K-N+1}\\ 
+                                         &\xrightarrow[K \to +\infty]{}0
+\end{align*}
+Par continuité décroissante 
+\begin{align*}
+  P(\bigcap_{n = N}^{K}\overline{S_{n}}) \xrightarrow[K \to +\infty]{} P(\bigcap_{n = N}^{+\infty}\overline{S_{n}})  
+\end{align*}
+Donc \(P(G_N) = 0\)\\ 
+Donc \(P(\overline{F}) = 0\)
+
+\noindent \colorbox{green}{820.8}\\
+X la variable aléatoire du rang du 1er 6 dans la répétition d'épreuves
+Bernoulli (lancer du dé) indépendant et de même paramètre \(\frac{1}{6}\): 
+\(X \backsim \mathcal{G}(\frac{1}{6})\)\\ 
+\begin{align*}
+    P(\bigcup (X=n)_{n \in \mathbb{N}^{*}}) = 1 \indent \text{quasi complet}
+\end{align*}
+B = "tirer la boule blanche"\\ 
+\begin{align*}
+    P(B) = \sum_{n \in \mathbb{N}^{*}}^{} P(B | X=n)P(X=n)
+\end{align*}
+Sachant X = n, il y a n boules dans l'urne dont 1 boule blanche \\ 
+Donc \(P(B|X=n) = \frac{1}{n}\)\\ 
+\begin{align*}
+    P(B) &= \sum_{n=1}^{+\infty} \frac{1}{n} (1-\frac{1}{6})^{n-1}\frac{1}{6}\\ 
+    &= \frac{1}{5} \sum_{n=1}^{+\infty} \frac{1}{n}(\frac{5}{6})\\ 
+    &= \frac{1}{5} \ln 6
+\end{align*}
+b/ 
+\begin{align*}
+  P(X=1|B) &= \frac{P(B|X=1)P(X=1)}{P(B)}\\ 
+           &= \frac{5}{6 \ln 6}
+\end{align*}
+
+\noindent \colorbox{green}{820.10}\\
+On pose X le nombre d'essais nécessaires pour ouvrir la serrure. 
+X correspond au rang du 1er succès (la clé est la bonne) dans la 
+répétition d'épreuves de Bernoulli (tester une clé) indépendantes 
+et de même paramètre \(\frac{1}{n}\)\\ 
+Donc \(X \backsim \mathcal{G}(\frac{1}{n})\)\\ 
+\begin{align*}
+  \forall p \in \mathbb{N}^*, P(X=p) = (1-\frac{1}{n})^{p-1} \times \frac{1}{n}\\
+  E(X) = n
+\end{align*}
+b/ \(\frac{1}{n}, \frac{1}{n-1},\dots, 1\)\\ 
+\begin{align*}
+    P(X=p) = \frac{1}{n}
+\end{align*}
+
+
+\end{document}
+

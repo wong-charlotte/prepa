@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{default_notes}
+
+\begin{document}
+\noindent \colorbox{green}{831.2}\\
+\begin{align*}
+    X(\Omega) = \mathbb{N} \indent \forall n \in \mathbb{N}^*,
+    P(X = n) \frac{\lambda}{n} P(X = n-1)
+\end{align*}
+\begin{align*}
+  P(X = n) = \frac{\lambda^{n}}{n!} \indent \text{par récurrence}
+\end{align*}
+Distribution de proba, donne : 
+\begin{align*}
+  1 &= \sum_{n=0}^{+\infty} P(X = n) \\ 
+    &= P(X=0)\sum_{n=0}^{+\infty}\frac{\lambda^{n}}{n!}\\ 
+    &= P(X=0)e^\lambda
+\end{align*}
+Donc \(P(X=0) = e^{-\lambda}\)
+On reconnait alors \(X \backsim \mathcal{P}(\lambda)\)
+b/ 
+\begin{align*}
+    Y = \frac{1}{X+1}\\ 
+    E(\frac{1}{X+1}) &= \sum_{n=0}^{+\infty}\frac{1}{n+1}P(X=n) \indent \text{Par transfert}\\ 
+                     &= e^{-\lambda} \sum_{n=0}^{+\infty} \frac{1}{n+1}\frac{\lambda^{n}}{n!}\\ 
+                     &= \frac{1}{\lambda}(1-e^{-\lambda})
+\end{align*}
+
+\end{document}
+
