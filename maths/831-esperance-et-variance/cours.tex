@@ -1,0 +1,188 @@
+\documentclass{article}
+\usepackage{default_notes}
+
+\begin{document}
+\noindent
+\colorbox{IndianRed1}{2. Variance}\\ 
+Soit X un va réelle\\
+\colorbox{green}{2.1}\\ 
+\colorbox{IndianRed1}{Lemme :} Si \(X^2\) est d'espérance 
+finie alors X aussi \\ 
+\colorbox{IndianRed1}{Preuve}\\
+\begin{align*}
+  (a-b)^2 \geq 0\\ 
+  ab \leq \frac{1}{2}(a^{2}+b^{2})\\ 
+  |X| \leq \underbrace{\frac{1}{2}(|X|^2+1)}_{\text{d'espérance finie}}
+\end{align*}
+Donc X d'espérance finie par majoration 
+\begin{align*}
+  L^1 \{\text{va d'espérance finie}\}\\ 
+  L^2 \{\text{va X tq \(X^{2}\) d'espérance finie }\}\\ 
+  L^2 \subset L^1
+\end{align*}
+\colorbox{green}{2.2 Cauchy-Schwartz}\\ 
+\colorbox{Thistle}{Théorème}\\ 
+X,Y va tq  \(X^2\) et \(Y^2\) d'espérance finie\\ 
+* XY est d'espérance finie \\ 
+* \(E(XY)^2 \leq E(X^2)E(Y^2)\)\\ 
+\colorbox{IndianRed1}{Preuve}\\
+\begin{align*}
+  * |XY| \leq \underbrace{\frac{1}{2}(|X|^2 + |Y|^2)}_{\text{d'espérance finie}}
+\end{align*}
+donc XY est d'espérance finie 
+\begin{align*}
+  * Z_t &= (tX+Y)^2, t \in \mathbb{R}\\ 
+        &= t^2 X^2 + 2tXY + Y^2\\ 
+        &\text{est d'espérance finie}\\ 
+  0 \leq E(Z) =& t^2 E(X^{2})+2tE(XY) + E(Y^{2})
+\end{align*}
+polynôme en t, de degré \(\leq\) 2 qui reste \(\geq 0\)\\ 
+\underline{Premier cas} Si \(E(X^2) \neq 0\)(polynôme de degré = 2)
+(parabole au dessus de (Ox)) donc \(\Delta ' = E(XY)^2 - E(X^2)E(Y^2) \leq 0\)\\ 
+\underline{2e cas} \underline{Si \(E(X^{2})=0\)}
+\begin{align*}
+    2tE(XY) + E(Y^{2}) \geq 0 \indent \forall t
+\end{align*}
+E(XY) décide qui reste au dessus de (Ox) donc nécessairement 
+\underline{2E(XY) = 0} l'inégalité de Cauchy-Schwartz est triviale
+\colorbox{Salmon}{Complément} cas d'égalité dans l'inégalité de
+Cauchy-Schwartz\\ 
+\underline{Cas d'égalité :}\\ 
+C'est le cas \(\Delta' = 0\) donc \(\exists t_0 \in \mathbb{R}\) tq 
+\begin{align*}
+    E((t_{0}X + Y)^{2}) = 0 
+\end{align*}
+Donc \(t_0 X + Y\) est nulle presque sûrement\\
+ie \(P(t_0 X + Y = 0) = 1\) donc X et Y sont proportionnelles presque 
+sûrement\\ 
+
+\noindent 
+Variance = indice de dispersion \\ 
+on mesure la distance de X à E(X) ie \((X-E(X))^2\)\\ 
+\colorbox{Aquamarine1}{Définition} variance de X\\ 
+\begin{align*}
+    V(X) = E((X-E(X))^{2})
+\end{align*}
+on suppose \(X^2\) d'espérance finie alors \(X^2 -2E(X)X + E(X)^2\) 
+est d'espérance finie donc \(V(X)\) existe 
+\begin{align*}
+  V(X) &= E((X-E(X))^{2})\\ 
+       &= E(X^{2}) - 2E(X)E(X) + E(X)^2\\ 
+       &= E(X^{2}) - E(X)^2
+\end{align*}
+\begin{align*}
+  \sigma(X) &= \sqrt{V(X)}
+\end{align*}
+\colorbox{green}{2.5}
+\begin{align*}
+    X \backsim \mathcal{G}(p)\\ 
+V(X)?
+\end{align*}
+* On sait que \(E(X) = \frac{1}{p}\)
+\begin{align*}
+  E(X^{2}) &= \sum_{n \in \mathbb{N}^{*}}^{} n^2 P(X=n) \indent \text{par transfert}\\ 
+           &= \sum_{n \in \mathbb{N}^{2}}^{}n^2(1-p)^{n-1}p\\ 
+  E(X(X-1))&= \sum_{n \in \mathbb{N}^{*}}^{} n(n-1)(1-p)^{n-1}p \indent \text{par transfert}\\ 
+  \indent \text{on connaît :}\\ 
+  \sum_{n \geq 0}^{} x^n &= \frac{1}{1-x} \indent \forall x \in ]-1, 1[\\ 
+                         &= (1-x)^{-1}\\
+  \sum_{n \geq 1}^{} nx^{n-1} &= (1-x)^{-2}\\ 
+  \sum_{n \geq 2}^{} n(n-1)x^{n-2} &= 2 (1-x)^{-3}
+\end{align*}
+donc 
+\begin{align*}
+  E(X(X-1)) &= p(1-p)\sum_{n=2}^{+\infty}n(n-1)(1-p)^{n-2}\\ 
+            &= p(1-p) \frac{2}{p^{3}}
+\end{align*}
+\colorbox{Salmon}{Conclusion}
+\begin{align*}
+    V(X) = \frac{1-p}{p^{2}}
+\end{align*}
+\colorbox{green}{Exemple}
+\begin{align*}
+    X \backsim \mathcal{P}(\lambda)\\ 
+    V(X) &= E(X^{2})-E(X)^2\\ 
+         &= E(X(X-1)) + E(X) - E(X)^2
+\end{align*}
+où 
+\begin{align*}
+  E(X(X-1)) &= \sum_{n=0}^{+\infty} n(n-1)P(X=n)\\ 
+            &= \sum_{n=2}^{+\infty}n(n-1)e^{-\lambda}\frac{\lambda^{n}}{n!}\\ 
+            &= \lambda^2
+\end{align*}
+donc 
+\begin{align*}
+  V(X) &= \lambda^{2} + \lambda -\lambda^{2}\\
+  &= \lambda
+\end{align*}
+\colorbox{green}{2.4}
+\begin{align*}
+  V(X + a) &= V(X)\\ 
+  V(\lambda X) &= \lambda^2 V(X)\\
+  V(X+a) &= E((X+a - E(X+a))^{2})\\ 
+         &= E((X+a - E(X) - a)^{2})\\ 
+         &= V(X)\\ 
+  V(\lambda X) &= E(((\lambda X) - E(\lambda X))^{2})
+\end{align*}
+\colorbox{IndianRed1}{Propriété} \\ 
+Si \(X \amalg Y\) (sont indépendantes)\\ 
+Alors 
+\begin{align*}
+    V(X + Y) = V(X) + V(Y)
+\end{align*}
+(réciproque fausse)\\
+\colorbox{IndianRed1}{Preuve}
+\begin{align*}
+  V(X+Y) &= E((X+Y-E(X+Y))^{2})\\ 
+         &= E(((X-E(X)) + (Y-E(Y)))^{2})\\ 
+         &= E((X-E(X))^{2} + (Y - E(Y))^{2} + 2(X-E(X))(Y-E(Y)))\\ 
+         &= V(X) + V(Y) + \underbrace{2E((X-E(X)(Y-E(Y)))}_{\text{Cov(X,Y)}}
+\end{align*}
+\begin{align*}
+  E((X-E(X))(Y-E(Y))) &= E(XY) - E(X)E(Y) - E(X)E(Y) + E(X)E(Y)\\ 
+                      &= E(XY) - E(X)E(Y)\\ 
+                      &= 0 \indent \text{car } X \amalg Y
+\end{align*}
+\colorbox{green}{2.5}\\
+\begin{align*}
+  X \backsim \mathcal{B}(n,p) \indent \text X_1,\dots,X_n \text{va de Bernoulli indépendantes de paramètres p}\\ 
+  X \backsim X_1 + \dots + X_n
+\end{align*}
+\underline{Calcul de \(V(X_{1})\)} où \(X_1 \backsim \mathcal{B}(p)\)
+\begin{align*}
+  E(X_{1}) &= p \\ 
+  E(X_{1}^{2}) &= \sum_{n=0}^{1}n^2 P(X=n) \indent \text{par transfert}\\
+               &= p
+\end{align*}
+Donc 
+\begin{align*}
+  V(X_{1}) &= E(X_{1}^{2}) - E(X)^2\\
+           &= p-p^2\\ 
+           &= p(1-p) \geq 0
+\end{align*}
+\colorbox{IndianRed1}{3}
+\begin{align*}
+  Cov(X,Y) &= E((X-E(X))(Y-E(Y))) \\
+           &= E(XY) - E(X)E(Y) - E(X)E(Y) + E(X)E(Y)\\ 
+                      &= E(XY) - E(X)E(Y)  
+\end{align*}
+\colorbox{Gold1}{Remarque} si X,Y indépendantes, alors Cov(X,Y) = 0\\ 
+\colorbox{green}{3.2 Règles de calcul}
+\begin{align*}
+  Cov(X,Y) &= E((X-E(X))(Y-E(Y)))
+\end{align*}
+Cov(.,.) est bilinéaire, symétrique, positive
+\begin{align*}
+  Cov(X,X) &= V(X)\\ 
+           &\geq 0 \\ 
+  \Aboxed{V(X+Y) &= V(X) + V(Y) + 2Cov(X+Y)}\\ 
+  V(\sum_{k=1}^{n} X_k) &= Cov(\sum_{i}^{}X_{i}, \sum_{j}^{}X_{j})\\
+                 &= \sum_{i=1}^{n}\sum_{j=1}^{n}Cov(X_{i}, X_{j})\\ 
+                        &= \sum_{k=1}^{n}V(X_{k}) + 2 \sum_{i<j}^{}Cov(X_{i}, X_{j})
+\end{align*}
+
+
+
+
+\end{document}
+
