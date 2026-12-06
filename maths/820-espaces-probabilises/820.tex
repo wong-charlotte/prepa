@@ -60,18 +60,18 @@ a_2 &= p^2\\
 A_3 &= F_1 \cap P_2 \cap P_3\\
 a_3&= (1-p)p^2
 \end{align*}
-b/
+b/ \(F_1, P_1\) est un système complet d'évènements
 \begin{align*}
-F_1, P_1 \cap F_2, P_1 \cap P_2 \text{ est un système complet} 
+  P(A_{n+2} | F_{1}) &= P(F_{1} \cap \dots \cap P_{n+1} \cap P_{n+2})\\ 
+                     &= P(F_{1})P(A_{n+1})\\ 
+                     &= q a_{n+1}\\
+  P(A_{n+2}|P_{1}) &= P(P_{1} \cap F_{2} \cap \dots \cap P_{n+1} \cap P_{n+2})\\ 
+                   &= P(P_{1} \cap F_{2})P(A_{n})\\ 
+                   &= p(1-p)an\\
+  P(A_{n+2}) &= P(A_{n+2}|P_{1}) + P(A_{n+2}|F_{1}) \\  
+             &= (1-p) a_{n+1} + p(1-p)a_n
 \end{align*}
-donc 
-\begin{align*}
-P(A_{n+2}) &= P(A_{n+1}|F_1) + P(A_{n+2}| P_1 \cap F_2)P(P_1 \cap F_2)
-+ P(A_{n+2}|P_1 \cap P_2) P(P_1 \cap P_2)\\ 
-a_{n+2} &= a_{n+1}(1-p) 
-+ a_n p(1-p) + 0
-\end{align*}
-car sachant \(F_1,\) le rang du premier pile est décalé de 1\\ 
+
 c/ 
 \begin{align*}
 S &= \sum_{n=1}^{+\infty} a_n = P(\bigcup_{n=1}^{+\infty} A_n) \\ 
