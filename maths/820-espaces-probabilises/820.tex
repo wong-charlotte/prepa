@@ -75,7 +75,16 @@ b/ \(F_1, P_1\) est un système complet d'évènements
 c/ 
 \begin{align*}
 S &= \sum_{n=1}^{+\infty} a_n = P(\bigcup_{n=1}^{+\infty} A_n) \\ 
-S - a_2 - a_1 &= (S-a_1)(1-p) + S\times p(1-p)\\ 
+\sum_{n=1}^{+\infty} a_{n+2} &= (1-p)\sum_{n=1}^{+\infty} a_{n+1} + p(1-p)\sum_{n=1}^{+\infty} a_{n}\\ 
+\sum_{n=1}^{+\infty} a_{n+1} &= \sum_{n=1}^{+\infty} a_{n} -a_{1}\\
+                             &= \sum_{n=1}^{+\infty} a_{n}\\ 
+\Rightarrow \sum_{n=1}^{+\infty} a_{n+2} &= (1-p)(S + pS) \\ 
+                                         &= (1-p)(1+p) S\\ 
+                                         &= (1-p^{2})S\\ 
+                                         &= S - p^{2}S\\ 
+\Rightarrow \sum_{n=1}^{+\infty} a_{n+2} &= (1-p)S + p(1-p)S \\ 
+\Rightarrow S-p^{2} &= (1-p)S + p(1-p)S\\ 
+Sp^{2} &= p^{2}\\ 
 S &= 1
 \end{align*}
 
