@@ -68,7 +68,7 @@ b/ \(F_1, P_1\) est un système complet d'évènements
   P(A_{n+2}|P_{1}) &= P(P_{1} \cap F_{2} \cap \dots \cap P_{n+1} \cap P_{n+2})\\ 
                    &= P(P_{1} \cap F_{2})P(A_{n})\\ 
                    &= p(1-p)an\\
-  P(A_{n+2}) &= P(A_{n+2}|P_{1}) + P(A_{n+2}|F_{1}) \\  
+  P(A_{n+2}) &= P(A_{n+2}|P_{1})P(P_{1}) + P(A_{n+2}|F_{1})P(F_{1})P(P_{2}) \\  
              &= (1-p) a_{n+1} + p(1-p)a_n
 \end{align*}
 
