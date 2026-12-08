@@ -1,0 +1,43 @@
+\documentclass[landscape]{article}
+\usepackage{amssymb, amsmath, geometry, multicol, stmaryrd, cancel}
+\usepackage{tikz}
+\usetikzlibrary{trees, arrows}
+\tikzstyle{level 1}=[level distance=40mm, sibling distance=30mm]
+\tikzstyle{level 2}=[level distance=90mm, sibling distance=15mm]
+\tikzstyle{level 3}=[level distance=70mm]
+
+\geometry{tmargin=.75in, bmargin=.75in, lmargin=.75in, rmargin = .75in}
+
+\begin{document}
+\setlength{\parindent}{0mm}
+
+\title{Etude de Fonctions}
+\author{Aubin SIONVILLE}
+\date{MPI Clemenceau - 2021-2023}
+\maketitle
+
+\centering
+
+\section*{Equivalence}
+\[\boxed{f \sim g \iff \exists u, \begin{cases} f = g \times u \\ u(x) \underset{x \rightarrow u}{\longrightarrow} 1 \end{cases}}\]
+
+
+\section*{Asymptotes et branches paraboliques}
+
+    \begin{tikzpicture}[grow=right, ->, >=angle 60]
+        \node {Calcul de $\lim f(x)$}
+            child {node {Calcul de $\displaystyle \lim \frac{f(x)}{x}$}
+                child {node {$l \in \mathbb{R}$: Calcul de $\lim f(x)-lx$}
+                    child[->] {node {$a \in \mathbb{R}$ : Asymptote oblique $y=lx+a$}}
+                    child[->] {node {$\pm \infty$ : Branche paraboliques $y=lx$}}
+                }
+                child[->] {node {$\pm \infty$ : Branche parabolique de direction asymptotique $Oy$}}
+                child[->] {node {$0$ : Branche parabolique de direction asymptotique $Ox$}}
+                child[->] {node {Pas de limite}}
+            }
+            child {node {$l \in \mathbb{R}$ : Asymptote $y=l$}
+            };
+
+    \end{tikzpicture}
+
+\end{document}

@@ -103,6 +103,80 @@ b/
        &= 0
 \end{align*}
 
+\noindent \colorbox{green}{831.3}\\ 
+\colorbox{IndianRed1}{Autre méthode}\\ 
+\(X_k \) la va du k-ème lancer \\ 
+\begin{align*}
+  (X=n) &= (X_{n+2} = 1) \cap (X_{1} + \dots + X_{n+1} = 1)
+\end{align*}
+Lemme des coalitions, 
+\(X_1+ \dots + X_{n+1} \backsim \mathcal{B}(n+1,p)\)\\ 
+\begin{align*}
+  P(X=n) = p \binom{n+1}{1} p (1-p)^{n+1-1}
+\end{align*}
+Dans \([0, +\infty[ \cup \{+\infty\}\)
+\begin{align*}
+  E(X) &= \sum_{n=0}^{+\infty} n P(X=n)\\ 
+    &= p^2 \sum_{n=0}^{+\infty} n (n+1) (1-p)^n\\ 
+    &= 2 \frac{1-p}{p}
+\end{align*}
+\begin{align*}
+    * X(\Omega) = \mathbb{N} \\ 
+    * Y(\Omega) = \mathbb{N}
+\end{align*}
+Soit \((n,k) \in \mathbb{N}^2\)\\ 
+P(X = n, Y = k) = \\ 
+\underline{Cas 1 : } \(k > n, P(X = n, Y = k) = 0\)\\ 
+\underline{Cas 2 : } \(k \leq n\)\\ 
+\begin{align*}
+  P(X = n, Y = k) &= P(Y = k | X = n) P(X=n) \\ 
+                  &= \frac{1}{n+1}(n+1)p^2 (1-p)^n\\ 
+                  &= p^2 (1-p)^n\\ 
+  P(Y = k-1) &= p (1-p)^{k-1}\\ 
+             &= P(Y + 1 = k) \text{ donc } Y + 1 \backsim \mathcal{G}(p)
+\end{align*}
+Donc 
+\begin{align*}
+  E(Y+1) &= \frac{1}{p}\\ 
+         &= E(Y) + 1 \text{ par linéarité}
+\end{align*}
+Donc \fbox{\(E(Y) = \frac{1}{p}-1\)}
+\begin{align*}
+    Z = X - Y \\ 
+    Z(\Omega) = \mathbb{N}\\ 
+    P(Z = q) &= \sum_{n=0}^{+\infty} P(X = n, Y = n-q)\\ 
+             &= \sum_{n=q}^{+\infty}p^2 (1-p)^n \\ 
+             &=p (1-p)^q 
+\end{align*}
+* Y et Z suivent la même loi \fbox{\(Y \backsim Z\)}\\ 
+\begin{align*}
+  P(Z = q, X = k) &= P(X-Y = q, Y = q)\\ 
+                  &= P(X = q + k, Y = k)\\ 
+                  &= p^2(1-p)^{q+k} \\ 
+                  &= P(Z=q) P(Y = k)
+\end{align*}
+Donc Z et Y sont indépendantes\\ 
+
+\noindent \colorbox{green}{831.18}\\ 
+\begin{align*}
+    Z = Max(X,Y)\\ 
+    (Z \leq n) &= (X \leq n, Y \leq n)\\ 
+    P(Z \leq n ) &= (1-(1-p)^{n})(1-(1-q)^{n})
+\end{align*}
+Donc 
+\begin{align*}
+  E(Z) &= \sum_{n \in \mathbb{N}}^{} P(Z > n)
+\end{align*}
+Das \([0, +\infty[ \cup \{+\infty\} \)
+\begin{align*}
+  E(Z) &= \sum_{n=0}^{+\infty} 1 - (1-p^{n})(1-q'^n)\\ 
+       &= \sum_{n=0}^{+\infty} q'^n - p'^n - (p'q')^n\\ 
+       &= \frac{1}{q} + \frac{1}{p}- \frac{1}{p+q - pq}
+\end{align*}
+
+
+
+
 
 
 
