@@ -1,0 +1,64 @@
+\documentclass{article}
+\usepackage{default_notes}
+
+\begin{document}
+\noindent \colorbox{green}{840.14}\\ 
+\begin{align*}
+  P(X) &= 1 + X + \dots + X^{10}\\ 
+  (X-1)P(X) &= X^{11} - 1
+\end{align*}
+1 est la seulle racine réelle de \(X^{11} -1\) or elle est simple 
+donc P n'admet aucune racine réelle \\ 
+On suppose qu'il existe \(X_1, X_2\) tel que 
+\begin{align*}
+  X_1, X_{2} \text{ indépendants}\\ 
+  X_1 + X_2 \backsim \mathbb{U}[|2,12|]\\ 
+  G_{X_{1} + X_{2}} (t) &= \frac{1}{11}t(1 + t + \dots + t^{10})\\ 
+                        &= G_{X_{1}}(t) G_{X_{2}}(t)\\ 
+                        &= (\sum_{n=1}^{6}P(X_{1} = n)t^{n})(\sum_{n=1}^{6}P(X_{2} = n)t^{n})\\ 
+                        &= t^2(a_{1} + a_{2}t + \dots + a_{6}t^{5})(b_{1} + \dots b_{6}t^{5})
+\end{align*}
+
+\noindent \colorbox{green}{840.1}\\ 
+\begin{align*}
+  (X_{i})_{i \in \mathbb{N}}, \text{ N une v a à valeur } \mathbb{N}\\ 
+  S = X_1 + X_2 + \dots + X_N
+\end{align*}
+1/ 
+\begin{align*}
+    E(S) = E(X)E(N)
+\end{align*}
+2/ On prend \(k \in \mathbb{N}\),
+\begin{align*}
+  \omega \in (S = k) &\Leftrightarrow S(\omega) = k,\\ 
+                     &\Leftrightarrow X_1 (\omega) + \dots + X_{N(\omega)}(\omega) = k\\ 
+                     &\Leftrightarrow \exists n \in \mathbb{N} \text{ tq, } X_1(\omega) + \dots + X_n(\omega) = k 
+                     \text{ et } n = N(\omega)\\ 
+                     & \Leftrightarrow \exists n \in \mathbb{N}, \omega \in ((X_{1} + \dots + X_{n} = k) \cap (N = n))\\ 
+                     &\Leftrightarrow \omega \in \bigcup_{n \in \mathbb{N}}((N = n) \cap (X_{1} + \dots + X_{n} = k))
+\end{align*}
+3/ 
+\begin{align*}
+  G_S(t) &= \sum_{k=0}^{+\infty} P(S = k) t^k \\
+         &= \sum_{k=0}^{+\infty}(\sum_{n=0}^{+\infty}P(N=n)P(X_{1} + \dots + X_{n} = k))t^k \\ 
+         &= \sum_{n=0}^{+\infty}P(N=n)(\sum_{k=0}^{+\infty}P(X_{1} + \dots + X_{n} = k) t^{k})\\ 
+         &= \sum_{n=0}^{+\infty}P(N=n) G_{X_{1} + \dots + X_{n}}(t)\\ 
+         \text{ or } G_{X_{1} + \dots + X_{n}}(t) = \prod_{i=1}^{n} G_{X_{i}}(t) \text{ et  les \(X_{i}\) suivent une même loi } \\ 
+         &= \sum_{n=0}^{+\infty}P(N=n) G_X(t)^n \\ 
+         &= G_{N}(G_{X}(t))
+\end{align*}
+4/ \(G_S\) dérivable en 1 car \(G_X\) dérivable en 1 et 
+\(G_N\) dérivable et \(G_X(1) = 1\) donc \(E(S)\) est finie 
+\begin{align*}
+  E(S) = G_S'(1) &= G_X'(t)G_N'(G_{X}(1))\\ 
+       &= E(X)E(N)
+\end{align*}
+\begin{align*}
+    N+1 \backsim \mathcal{G}(\frac{1}{2})\\ 
+    X \backsim \mathbb{U}([|1,6|])\\ 
+    E(N+1) = 2 \indent E(N) = 1\\ 
+    E(X) = \frac{7}{2} \indent E(S) = \frac{7}{2}
+\end{align*}
+
+\end{document}
+

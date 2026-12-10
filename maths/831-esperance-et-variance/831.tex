@@ -174,8 +174,97 @@ Das \([0, +\infty[ \cup \{+\infty\} \)
        &= \frac{1}{q} + \frac{1}{p}- \frac{1}{p+q - pq}
 \end{align*}
 
+\noindent \colorbox{green}{831.21}\\ 
+\begin{align*}
+  X \backsim U [|1,n|]\\ 
+  E(X_{i}) = \frac{N+1}{2}\\ 
+  V(X_{i}) = \frac{N^{2}-1}{12}\\ 
+  S_n = \sum_{k=0}^{n}X_k \\ 
+  E(S_{n}) &= \sum_{k=0}^{n}E(X_{k})\\ 
+           &= \frac{n(N+1)}{2}
+\end{align*}
+Par indépendance 
+\begin{align*}
+  V(S_{n}) &= \sum_{k=0}^{n} V(X_{i})\\ 
+           &= \frac{n(N^{2}-1)}{12}
+\end{align*}
 
+\noindent \colorbox{green}{831.34}\\ 
+a/ 
+\begin{align*}
+    \forall k, E(X_{k}) = p
+\end{align*}
+les \(X_k \) sont indépendantes\\ 
+Donc \(P(|S_n - p| \geq \varepsilon) \xrightarrow[n \to +\infty]{} 0\)\\ 
+Par la loi faible des grands nombres \\ 
+c 
+\begin{align*}
+  P(|T_{n}-p| \geq \varepsilon) &\leq \frac{V(T_{n})}{\varepsilon^{2}}\\ 
+  V(T_{n}) &= V(\frac{1}{n}(Y_{1} + \dots + Y_{n}))\\ 
+           &= \frac{1}{n^{2}}V(Y_{1} + \dots + Y_{n})\\ 
+           &= \frac{1}{n^{2}4}V(X_{1} + 2 \sum_{k=2}^{n} X_{k} + X_{n+1})\\ 
+           &= \frac{V(X_{1}) + \sum_{k=2}^{n}V(X_{k}) + V(X_{n+1})}{4n^{2}}\\ 
+           &= \frac{p(1-p)(4n-2)}{4n^{2}}
+\end{align*}
+\begin{align*}
+  Y_n (\Omega) &= \{0,\frac{1}{2}, 1\}\\ 
+  P(Y_{n} = 0) &= P(X_{n} = 0, X_{n+1} = 0)\\ 
+               &= (1-p)^2 \text{ par indépendance}\\ 
+  P(Y_{n} = 1) &= P(X_{n} = 1, X_{n+1} = 1)\\ 
+               &= p^2\\ 
+  P(Y_{n} = \frac{1}{2}) &= P((X_{n} = 1, X_{n+1} = 0) \cup (X_{n}=0, X_{n+1} = 1))\\ 
+                         &= P(X_{n} = 1, X_{n+1} = 0) + P(X_{n}=0, X_{n+1} = 1)\\ 
+                         &= 2p(1-p)\\ 
+                  E(Y_{n}) &= 0 \times (1-p)^2 + \frac{1}{2}2p (1-p) p^2\\ 
+                           &= p
+\end{align*}
+Autre méthode : 
+\begin{align*}
+  E(Y_{n}) &= \frac{1}{2} (E(X_{n}) + E(X_{n+1}))\\ 
+&= p
+\end{align*}
+Si \(n+1 < m\)
+\begin{align*}
+  Y_n &= f(X_{n}, X_{n+1})\\ 
+  Y_m &= f(Y_{n}, Y_{n+1})\\ 
+    &= 0 \indent X_n \neq X_{n+1}
+\end{align*}
+\((X_n, X_{n+1}, X_m, X_{m+1})\) est une famille indépendante donc par le 
+lemme des coalitions \\ 
+\(Y_n \) et \(Y_m\) sont indépendants\\
+Si m = m + 1\\ 
+\begin{align*}
+    P(Y_{n} = 0, Y_{n+1} = 1) = 0\\ 
+    (Y_{n} = 0) \subset (X_{m+1} = 0) \text{ et } (Y_{n+1} = 1) \subset(X_{n+1} = 1)\\ 
+    P(Y_{m} = 0) P(Y_{m+1} = 1) &= (1-p)^2 p^2 \neq 0 \\  
+    \text{donc \(Y_{n}\) et \(Y_{m}\) indépendants}\\ 
+    Cov(Y_{n}, Y_{m}) &= E((Y_{n}-E(Y_{n}))(E(Y_{n+1})))
+\end{align*}
 
+\noindent \colorbox{green}{831.24}\\ 
+\begin{align*}
+    Z \backsim \mathcal{B}(3600, \frac{1}{6})\\ 
+    E(Z) &= 3600 \frac{1}{6}\\ 
+         &= 600 \\ 
+    V(Z) &= 500\\ 
+    P(|Z - 600| \geq \varepsilon) \leq \frac{500}{\varepsilon^{2}}\\ 
+    P(480 < Z < 720) &= 1- \frac{500}{120^{2}}\\ 
+                     & \approx 0.96
+\end{align*}
+
+\noindent \colorbox{green}{831.27}\\ 
+a 
+\begin{align*}
+  ch x &= \sum_{n=0}^{+\infty} \frac{x^{2n}}{(2n)!}\\ 
+    e^{\frac{t^{2}}{2}} &= \sum_{n=0}^{+\infty} \frac{t^{2n}}{2^{n}n!}\\ 
+    (2n)! \geq 2^n n! \\ 
+    chx \leq e^{\frac{t^{2}}{2}}
+\end{align*}
+Soit \(\lambda \in \mathbb{R}^*_+\), \(x \in [-1,1]\)
+\begin{align*}
+  e^{\lambda x} &\leq ch \lambda + x sh x
+\end{align*}
+b/ \(\lambda\) va centrée 
 
 
 
