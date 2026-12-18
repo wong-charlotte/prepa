@@ -1,0 +1,179 @@
+\documentclass{article}
+\usepackage{default_notes}
+
+\begin{document}\noindent
+\colorbox{green}{430.14}\\ 
+Soit X convexe\\ 
+Soit \(x,y \in \overline{X}\) et \(\lambda \in [0,1]\)\\ 
+\(\exists (x_n)_n\) et \((y_n)_n\) dans X tq 
+\begin{align*}
+  &x_n \xrightarrow[n \to +\infty]{} x &y_n \xrightarrow[n\to +\infty]{}y \\ 
+  &\lambda x_n + (1-\lambda)y_n \in X \text{ car X est connexe}\\ 
+  &\downarrow n \to +\infty\\ 
+  &\lambda x + (1-\lambda)y
+\end{align*}
+donc \(\lambda x + (1-\lambda) y \in \overline{X}\)\\ 
+
+\noindent \colorbox{green}{430.21} Mq \(\overline{B(0,1)} = BF(0,1)\)\\ 
+\circled{\(\subset\)} \(B(0,1) \subset BF(0,1)\)\\
+L'adhérence est le plus petit fermé contenant B(0,1)\\ 
+Donc \(\overline{B(0,1)} \subset BF(0,1)\)\\ 
+\circled{\(\supset\)} Soit \(x \in BF(0,1)\) càd\\ 
+\begin{itemize}
+  \item Si \(x \in B(0,1)\) \\ 
+  alors \(x \in \overline{B(0,1)}\) 
+  \item Si \(x \in B(0,1), \\ 
+    ||x|| \geq 1\)\\
+    Donc \(||x||  = 1\)\\ 
+    Posons 
+    \begin{align*}
+      x_n &= (1-\frac{1}{n})x\\ 
+          &\xrightarrow[n \to +\infty]{} x
+    \end{align*}
+    et \(\forall n,||x_n|| = 1 - \frac{1}{n} \xrightarrow[n\to +\infty]{} 1\)
+\end{itemize}
+
+\noindent \colorbox{green}{430.1}\\ 
+a/ 
+\(
+\begin{cases}
+  \{||x-a||, a \in A \} \text{ est une partie non vide de } \mathbb{R}\\ 
+  \text{Et minorée par 0}
+\end{cases}\\
+\)
+Donc d(x,A) existe \\ 
+b/ \fbox{\(\Rightarrow\)} Si \(x \in \overline{A}\)
+\begin{align*}
+  \exists (a_{n})_n \in A^{\mathbb{N}}, a_n \xrightarrow[n \to +\infty]{} x\\ 
+  ||x-a_n|| \xrightarrow[n \to +\infty]{} 0\\ 
+  \forall n, 0 \leq d(x,A) \leq || x-a_n || \to 0
+\end{align*}
+\fbox{\(\Leftarrow\)} Si d(x,A) = 0 \\
+\begin{align*}
+    \forall \varepsilon > 0, 0 + \varepsilon > 0\\ 
+    \text{donc \(0+\varepsilon\) ne minore par } \{||x-a||, a \in A\}\\ 
+    \exists a \in A, 0 \leq ||x-a|| \leq \varepsilon\\ 
+    \text{Avec } \varepsilon = \frac{1}{n}\\ 
+    \exists a_n \in A, 0 \leq ||x-a_n|| \leq &\frac{1}{n}\\
+                                             &\downarrow n \to +\infty\\ 
+                                             & 0
+\end{align*}
+Donc \(a_n \xrightarrow[n \to +\infty]{}0\)\\ 
+Donc \(x \in \overline{A}\)\\
+
+\noindent \colorbox{green}{430.4}\\ 
+b/ \(\alpha > 0\)\\ 
+Supposons que \(\alpha \notin H\)\\ 
+Par caractérisation de la borne inf avec \(\varepsilon_{1} = \frac{\alpha}{10}\)\\ 
+\(\exists h_1 \in H\) tq \(\alpha < h_1 < \alpha + \frac{\alpha}{10}\)\\ 
+Avec \(\varepsilon_2 = h_1 - \alpha\)\\ 
+\(\exists h_2 \in H\) tq \(\alpha < h_2 < \alpha + \varepsilon_2 = h_1 \)\\ 
+Donc \(
+\begin{cases}
+    0 < h_1-h_2 < \alpha\\ 
+    h_1 - h_2 \in H
+\end{cases}
+\)
+Donc \(\alpha\) n'est pas une borne inf \\ 
+Absurde \\ 
+Donc \(\alpha \in H\)\\ 
+\circled{\(\supset\)} Mq \(\alpha \mathbb{Z} \subset H\)\\ 
+H est un groupe \\ 
+\(\alpha \in H\)\\ 
+Donc \(\forall n \in \mathbb{Z}, n \alpha \in H\)\\ 
+Donc \(\alpha \mathbb{Z} \subset H\)\\ 
+\circled{\(\subset\)} Mq \(H \subset \alpha \mathbb{Z}\)\\ 
+Soit \(h \in H\)\\ 
+Posons \(n = \lfloor \frac{h}{\alpha} \rfloor\) \\
+\begin{align*}
+&\text{Donc \(n \leq \frac{h}{\alpha} < n+1\)}\\ 
+&\text{Donc \(\alpha n \leq h < \alpha n + \alpha\)}\\ 
+&\text{Donc \(0 \leq \underbrace{h - \alpha n}_{\in H} < \alpha\)}\\ 
+&\text{Donc \(h-\alpha n = 0\) par définition de \(\alpha\)}\\ 
+&\text{Donc \(H \subset \alpha \mathbb{Z}\)}
+\end{align*}
+c/ Mq \(\overline{H} = \mathbb{R}\) ie \(\mathbb{R} \subset \overline{H}\)\\ 
+Soit \(x \in \mathbb{R}\),\\
+Mq \(\forall \varepsilon > 0, \exists \delta \in H \cap B(x, \varepsilon)\)
+Soit \(\varepsilon > 0\) par caractérisation de la borne inf 
+\begin{align*}
+  \exists h \in H \text{ tq } 0 < h < \varepsilon
+\end{align*}
+Cherchons n tq \(x \leq nh < x+\varepsilon\)
+\begin{align*}
+  \text{ie } \frac{x}{h} \leq n < \underbrace{\frac{x}{h} + \frac{\varepsilon}{h}}_{> \frac{x}{h}+1}\\ 
+  \text{On pose } n = \lceil \frac{x}{h} \rceil \\ 
+  \delta = nh \in H \cap B(x, \varepsilon)
+\end{align*}
+
+\noindent \colorbox{green}{430.2}\\ 
+Soit \(A \in \mathcal{M}_n(\mathbb{K})\)
+\begin{align*}
+  A_k &= A - \frac{1}{k} I_n \\ 
+  \det(A_{k}) &= \det(A - \frac{1}{k}I_{n})\\ 
+              &= (-1)^n \det(\frac{1}{k}I_{n} - A)\\ 
+              &= (-1)^n \chi_A (\frac{1}{k})
+\end{align*}
+Donc \(A_k\) est inversible \(\forall k, \frac{1}{k} \notin SpA\)
+\begin{align*}
+    \forall K, \forall k < K, \frac{1}{k} < \min \{|\lambda | \lambda \in SpA|\}
+\end{align*}
+\((A_k)_{k > K}\) suite de \(GL_n(\mathbb{K})\) convergent vers A\\ 
+
+\noindent \colorbox{green}{430.3}\\ 
+Soit \(M \in \mathcal{M}_n(\mathbb{C})\)
+\begin{align*}
+  \exists T &=  
+    \begin{pmatrix}
+      \lambda_1 & &(*) \\ 
+                & \ddots & \\ 
+        (0) & & \lambda_n
+      \end{pmatrix} \text{tq } M = PTP^{-1}\\ 
+      \exists P \in GL_n(\mathbb{C})\\ 
+      T_k &= 
+      \begin{pmatrix}
+        \lambda_1 - \frac{1}{k} & & &(*) \\ 
+                                &\lambda_2 - \frac{1}{k+1}& & \\ 
+                                & & \ddots& \\ 
+        (0)           & & & \lambda_n - \frac{1}{k+n-1}
+      \end{pmatrix}\\ 
+      \exists K \text{ tq } \forall k > K, \\ 
+      \frac{1}{K} &< \frac{1}{2} \min_{\lambda_{i}, \lambda_{j} \in SpM} |\lambda_i - \lambda_j|
+\end{align*}
+Pour \(k > K, T_k \) a n valeurs propres distincts, donc est 
+diagonalisable 
+\begin{align*}
+  M_k &= P T_k P^{-1} \indent \text{diagonalisable}\\ 
+  \text{Soit } ||.|| \text{ une norme sous-multiplicative}\\ 
+  ||M_k - M|| &= ||P(T_{k}-T)P^{-1}|| \\ 
+              &\leq ||P|| ||T_k - T || ||P^{-1}|| \\ 
+              &\xrightarrow[k \to +\infty]{}0
+\end{align*}
+
+\noindent \colorbox{green}{430.5}\\ 
+\begin{align*}
+  \mathring{F} \neq \emptyset \\ 
+  \exists a \in F, \exists \delta > 0, B(a,\delta) \subset F
+\end{align*}
+Soit \(y \in B(a,\delta)\)
+\begin{align*}
+  y = -&a + \underbrace{(y+a)}_{\in B(a,\delta), \subset F}
+\end{align*}
+Donc \(y \in F\)
+Soit \(x \in E, x \neq 0\)\\ 
+On a 
+\begin{align*}
+  x = (\frac{2 ||x||}{\delta})\underbrace{\frac{\delta}{2}\frac{x}{||x||}}_{\in B(0,\delta), \subset F}
+\end{align*}
+
+\noindent \colorbox{green}{430.12}\\ 
+Mq \(\overline{F}\) stable par CL \\ 
+Soient \(x,y \in \overline{F}, \lambda, \mu \in \mathbb{R}\)
+\begin{align*}
+  &\exists (x_{n}), (y_{n}) \in F^{\mathbb{N}} \text{ tels que }\\ 
+  &x_n \xrightarrow[n \to +\infty]{} x &y_n \xrightarrow[n \to +\infty]{} y\\ 
+  &\underbrace{\lambda x_{n} + \mu y_{n}}_{\in F} \xrightarrow[n \to +\infty]{} \lambda x + \mu y
+\end{align*}
+Donc \(\overline{F}\) stable par CL
+\end{document}
+

@@ -1,0 +1,232 @@
+\documentclass{article}
+\usepackage{default_notes}
+
+\begin{document}
+\noindent \colorbox{green}{420.3}\\ 
+\colorbox{Apricot}{a}
+Existence : \(t  |f(t)|\) cont sur [0,1] segment \\ 
+Positivité : \\
+Homogénéité : \\ 
+IT : \\ 
+Séparation : Soit \(f \in E\) tq N(f) = 0 \\ 
+Donc \(\int_{0}^{1} t |f(t)| dt = 0\)\\ 
+Intégrale nulle d'une fonction continue positive \\ 
+\(\forall t \in [0,1], t|f(t)| = 0\)\\ 
+Donc \(\forall t \in ]0, 1] f(t) = 0\)\\ 
+Donc f = 0 sur [0,1] par continuité \\ 
+\colorbox{Apricot}{b} \\ 
+Pr \(n \in \mathbb{N}^*\)
+\begin{align*}
+  N(f_{n}) &= \int_{0}^{1} t |f_n(t)| dt \\ 
+           &= \int_{0}^{\frac{1}{n}} t |n(1-nt)| dt + \int_{1}^{\frac{1}{n}} 0 dt \\ 
+           &= \frac{1}{2n}-\frac{1}{3n}\\ 
+           &= \frac{1}{6n}\\ 
+           &\xrightarrow[n \to +\infty]{} 0 
+\end{align*}
+Donc \(f_n \xrightarrow[n \to +\infty]{N} (x \mapsto 0)\)\\ 
+\colorbox{Apricot}{c} 
+\begin{align*}
+  ||f_n||_2 &= \int_{0}^{\frac{1}{n}}n(1-nt)dt \\ 
+            &= [nt - \frac{n^{2}}{2}t^2]^\frac{1}{1}_0 \\ 
+            &= 1 - \frac{1}{2}\\ 
+            &= \frac{1}{2}\\ 
+           &\centernot{\xrightarrow[n \to +\infty]{}} 0 
+\end{align*}
+Donc \(||.||_1\) et N ne sont pas équivalentes \\ 
+
+\noindent \colorbox{green}{420.18}
+\begin{align*}
+  A = \{(x_{1},\dots,x_{n}) \in [0, +\infty[^n, x_{1} + \dots + x_{n} \leq 1\}
+\end{align*}
+\underline{A partie bornée}\\ 
+Soit \(x \in A\)
+\begin{align*}
+  ||x||_{\infty} &= Max |x_i| \\ 
+                 &\leq x_1 + \dots + x_n \\ 
+                 &\leq 1 \text{ indépendant de x}
+\end{align*}
+\underline{A partie convexe}\\ 
+Soit \(x, y \in A, t \in [0,1]\)
+\begin{align*}
+    tx + (1-t)y = (tx_{1} + (1-t)y_{1},\dots, tx_{n}+(1-t)y_{n})
+\end{align*}
+* \(\forall i \in [|1,n|]\)\\ 
+\begin{align*}
+    tx_i + (1-t)y_i \in [0,1[\\ 
+    \text{car \(x_{i}, y_{i}, t, (1-t) > 0\)}\\ 
+    * \sum_{}^{} tx_i + (1-t) y_i &\leq t \sum_{}^{} x_i + (1-t)\sum_{}^{}y_i \\ 
+                                  &\leq t . 1 + (1-t) . 1 \\ 
+                                  &\leq 1
+\end{align*}
+Donc \(\in A\)\\ 
+
+\noindent \colorbox{green}{420.14}\\ 
+a/ Pour \(A \in \mathcal{M}_n(\mathbb{R})\)
+\begin{align*}
+  ||A|| = \max_{i \in [|1,n|]}(\sum_{j=1}^{n}|a_{i,j})
+\end{align*}
+\begin{itemize}
+  \item Positivité\\ 
+  \item Homogène \\ 
+  \item \(\forall i \in [|1,n|]\)
+    \begin{align*}
+        \sum_{j=1}^{n} |a_{i,j} + b_{i,j}| &\leq \sum_{j=1}^{n} |a_{i,j}| 
+        + \sum_{j=1}^{n} |b_{i,j}| \\ 
+                                           &\leq ||A|| + ||B|| \text{ indépendant de n}
+    \end{align*}
+    Donc \(||A+B|| \leq ||A|| + ||B||\)\\ 
+  \item Soit \(A \in \mathcal{M}_n(\mathbb{R})\) tq \(||A|| = 0\)
+    \begin{align*}
+      \max_{i \in [|1,n|]}(\sum_{j=1}^{n} |a_{i,j}|)
+    \end{align*}
+    Donc \(\forall i, \sum_{j=1}^{n} |a_{i,j}| = 0\)\\ 
+    Somme nulle de termes positifs. Donc A = 0
+\end{itemize}
+b/ 
+\begin{align*}
+  (AB)_{i,j} &= \sum_{k=1}^{n} a_{i,k} b_{k,j}\\ 
+  \forall i \sum_{j=1}^{n} |(AB)_{i,j}| &\leq \sum_{j=1}^{n}\sum_{k=1}^{n}
+  |a_{i,k}| |b_{k,j}| \\ 
+                                        &\leq \sum_{k=1}^{n}|a_{i,k}| \sum_{j=1}^{n}|b_{k,j}| \\ 
+                                        &\leq \sum_{k=1}^{n} |a_{i,k}| ||B|| \\ 
+                                        &\leq ||A|| ||B|| \text{ indépendant de n}
+\end{align*}
+Donc \(||AB|| \leq ||A|| ||B||\)
+
+\noindent \colorbox{green}{420.21}\\ 
+Montrons que \(\forall g \in F, ||f-g||_{\infty} \geq 1\)\\ 
+\begin{align*}
+  |f(x)-g(x)| \xrightarrow[x \to 0^+]{} |1-g(0)| \\ 
+  \xrightarrow[x \to 0^-]{} |-1-g(0)|
+\end{align*}
+
+\noindent \colorbox{green}{420.15}\\ 
+\underline{Analyse :}\\ 
+On suppose \(N_a\) une norme 
+\begin{align*}
+  N_a(1) = \sum_{n=0}^{+\infty} a_n |1| \indent \text{existe}
+\end{align*}
+donc \(\sum_{}^{} a_n \) converge\\ 
+Positivité : soit \(x_n = 
+\begin{cases}
+  0 \text{ si } n \neq k \\ 
+  1 \text{ si } n = k
+\end{cases}
+\)
+\begin{align*}
+    &N_a(x) = a_k \\ 
+    &\geq 0
+\end{align*}
+Si \(\exists k, a_k = 0\)\\
+\(N_a(x) = 0\) et pourtant \(x \neq 0\) donc \(a_k \neq 0\)\\ 
+\underline{\(\forall k \in \mathbb{N}, a_{k} > 0\)}\\ 
+
+\noindent \underline{Synthèse} soit \(a\) tq \(\forall k \in \mathbb{N},
+a_k > 0\) et \(\sum_{}^{} a_n\) converge\\ 
+Soit x borné dans \([0, +\infty[ \cup \{+\infty\}\)
+\begin{align*}
+  N_a (x) &= \sum_{k=0}^{+\infty}a_k |x_k| \\ 
+          &\leq \sum_{k=0}^{+\infty} a_k ||x||_{\infty}\\ 
+          &< +\infty
+\end{align*}
+\underline{Séparation :} si \(N_a (x) = 0\) alors \(\sum_{k=0}^{+\infty}a_k |x_k| = 0\)
+somme nulle de termes positifs\\ 
+Donc \(\forall k \in \mathbb{N}, a_k |x_k| = 0\) or \(a_k \neq 0\) donc \(|x_k| = 0\)\\ 
+\begin{align*}
+  N_a(x) \leq (\sum_{k=0}^{+\infty}a_{k})||x||_{\infty}
+\end{align*}
+\underline{\(\exists \lambda > 0\) tq \(\forall x, ||x||_{\infty} \leq \lambda N_{a}(X)\)?}\\ 
+Posons \(x^k = (\delta_{k,n})_{n \in \mathbb{N}} = (0,0,\dots,0,1,0.\dots)\)\\ 
+\(||x^k||_{\infty}\)\\ 
+\(N_a(x) = a_k \xrightarrow[k \to +\infty]{} 0\)
+donc \(\nexists \lambda\) tq \(\forall x, ||x||_{\infty} \leq \lambda N_a(x)\)\\ 
+
+\noindent \colorbox{green}{420.16}\\ 
+a/ f est continue sur \([0,1]\) segment, donc borné \\ 
+b/ \underline{Séparation :} \\ 
+On suppose \(|f(0)| + \int_{0}^{1}|f'(t)| dt = 0\)\\ 
+Alors \(|f(0)| = 0\) et \(\int_{0}^{1}|f'(t)|dt = 0\)\\ 
+Intégrale nulle d'une fonction positive continue\\ 
+Donc \(\forall t \in [0,1], f'(t) = 0\) avec [0,1] intervalle\\ 
+Donc f constante sur [0,1]\\ 
+c/ Pour \(n \in \mathbb{N}^*\)
+\begin{align*}
+  f_n(x) &= \frac{1}{n}\sin(n \pi x)\\ 
+    |f_n(x)| &\leq \frac{1}{n} \indent \text{indépendant de x atteint en } x = \frac{1}{2n}
+\end{align*}
+Donc \(N_{\infty}(f_n) = \frac{1}{n}\)
+\begin{align*}
+  N(f_{n}) &= 0 + \int_{0}^{1} |\cos (n \pi x)| dx\\ 
+           &= \int_{0}^{n \pi} | \frac{\cos(t)}{n}| dt \\ 
+           &= \frac{1}{n} \sum_{k=0}^{n-1} \int_{k \pi}^{(k+1)\pi} |\cos t| dt \\ 
+           &= \int_{0}^{\pi} |\cos t| dt \indent \text{par \(\pi\)-périodicité} \\ 
+           &= 2 \int_{0}^{\frac{\pi}{2}} \cos t dt \\ 
+           &= 2 [\sin t]^{\frac{\pi}{2}}_0 \\ 
+           &= 2
+\end{align*}
+d/ 
+\begin{align*}
+  N_{\infty}(f_{n}) &\xrightarrow[n \to +\infty]{} 0 \\ 
+  N(f_{n}) &= 2 \indent \text{constante}
+\end{align*}
+donc \(\nexists \lambda\) tq \(N_{\infty} \geq \lambda N(f)\)\\ 
+e/ Mq \(\forall f \in E, N_{\infty} \leq N(f)\)
+\begin{align*}
+  \forall x \in [0,1] \indent |f(x)| &= |f(0) + \int_{0}^{x} f'(t)dt| \\ 
+                                     &\leq |f(0)| + \int_{0}^{x} |f'(t)|dt \\ 
+                                     &\leq N(f)
+\end{align*}
+
+\noindent \colorbox{green}{420.23}\\ 
+\begin{align*}
+  \delta(A) = \sup_{x,y \in A} ||y-x||\\ 
+  \exists M \text{ tq } \forall x \in A, ||x|| \leq M
+\end{align*}
+a/ 
+\begin{align*}
+  S = \{||y-x|| | x,y \in A\} \indent \text{partie de $\mathbb{R}$ non vide}
+\end{align*}
+Soit \(x, y \in A\)
+\begin{align*}
+  ||y-x|| &\leq ||y|| + ||x|| \\ 
+          &\leq 2M \indent \text{indépendant de x,y}
+\end{align*}
+b/ \(A \subset B\), \(\exists N\) tq \(\forall x \in B, ||x|| \leq N\)\\ 
+Soit \(x,y \in A\)
+\begin{align*}
+  ||y-x|| &\leq \delta(B) \text{ car } x,y \in B\\ 
+  \text{ indépendant de x,y donc}\\ 
+  \delta(A) &\leq \delta(B) 
+\end{align*}
+c/ On a \(A \cap B \neq \emptyset\)\\ 
+Soit \(x,y \in A \cup B\)\\ 
+\begin{itemize}
+  \item Si \(x \in A, y \in B\)\\ 
+    Soit \(z \in A \cap B\) car \(A \cap B \neq \emptyset\)
+    \begin{align*}
+      ||x-y|| &\leq || x-z|| + ||y-z|| \\ 
+              &\leq \delta(A) + \delta(B)
+    \end{align*}
+  \item Si \(x, y \in A\)
+    \begin{align*}
+      ||x-y|| &\leq \delta(A)\\ 
+              &\leq \delta(A) + \delta(B)
+    \end{align*}
+  \item Pareil pour \(x,y \in B\)
+\end{itemize}
+Donc pour \(x, y \in A \cup B\)
+\begin{align*}
+    ||x-y|| \leq \delta(A) + \delta(B) \text{ indépendant de x,y}
+\end{align*}
+D'où \(\delta(A\cup B) \leq \delta(A) + \delta(B)\)
+
+
+
+
+
+
+
+
+
+\end{document}
+

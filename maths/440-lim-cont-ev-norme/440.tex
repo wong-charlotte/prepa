@@ -1,0 +1,107 @@
+\documentclass{article}
+\usepackage{default_notes}
+\begin{document}
+\noindent \colorbox{green}{440.1}\\
+Soit x,y 
+\begin{align*}
+    |d(x,A)-d(y,A)| \leq 1 ||x-y||
+\end{align*}
+Mq : \(d(x,A) \leq ||x-y|| + d(y,A)\) 
+Soit \(a \in A\)
+\begin{align*}
+  d(x,A) &\leq ||x-a|| \\ 
+         &=||x-y+y-a|| \\ 
+         &\leq ||x-y|| + ||y-a|| \\ 
+  \underbrace{d(x,A) - ||x-y||}_{\text{indépendant de a, minorant}} &\leq ||y-a||
+\end{align*}
+Inf = plus grand des minorants donc 
+\begin{align*}
+    d(y,A) \geq d(x,A) - ||x-y||\\ 
+    \text{Donc } d(x,A) - d(y,A) \leq ||x-y||
+\end{align*}
+Par symétrie, 
+\begin{align*}
+    |d(x,A)-d(y,A)| \leq 1 \times ||x-y||
+\end{align*}
+Donc \(x \mapsto d(x,A)\) est 1-Lipschitzienne, donc continue\\ 
+
+\noindent \colorbox{green}{440.2} 
+\begin{itemize}
+  \item Mq f(0) = 0 \\ 
+  \item Mq f impaire \\ 
+  \item Mq \(\forall n \in \mathbb{N}, f(nx) = nf(x)\)\\ 
+  \item Mq \(\forall p, q \in \mathbb{N}^*, f(\frac{p}{q}x) = \frac{p}{q}f(x)\)\\ 
+  \item Mq \(\forall x \in \mathbb{R}, f(x) = \dots\)
+\end{itemize}
+\circled{1} Pour y = 0 
+\begin{align*}
+    f(x) = f(x) + f(0)
+\end{align*}
+D'où f(0) = 0 \\ 
+\circled{2} 
+\begin{align*}
+  f(x-x) &= f(x) + f(-x) \\ 
+    f(-x) &= 0-f(x) 
+\end{align*}
+\circled{3} Par récurrence : 
+\underline{Initialisation :}
+\begin{align*}
+   f(0x) = f(0) = 0
+\end{align*}
+On suppose \(f(nx) = nf(x)\)
+\begin{align*}
+  f((n+1)x) &= f(nx + x)\\ 
+            &= f(nx) + f(x)\\ 
+            &= (n+1)f(x)
+\end{align*}
+\circled{4} Soit \(p,q \in \mathbb{N}^*\)
+\begin{align*}
+  f(q \frac{1}{q} x) &= f(x)\\ 
+  qf(\frac{1}{q}x) &= f(x) \text{ d'après \circled{3}}\\ 
+  f(\frac{1}{q}x) &= \frac{1}{q}f(x)
+\end{align*}
+D'après \circled{3} : \(f(\frac{p}{q}x) = \frac{p}{q}f(x)\)\\ 
+\colorbox{IndianRed1}{Analyse}\\ 
+Soit \(\alpha\) tq \(\forall x \in \mathbb{R}, f(x) = x \alpha\)
+\begin{align*}
+    f(1) = \alpha
+\end{align*}
+\colorbox{IndianRed1}{Synthèse}\\ 
+On pose \(\alpha = f(1)\)\\ 
+Mq \(\forall x \in \mathbb{R}, f(x) = x f(1)\)\\ 
+\(n \in \mathbb{N}, r \in \mathbb{Q}\)
+\begin{align*}
+    f(n\times 1) = nf(1)\\ 
+    f(r \times 1) = rf(1)
+\end{align*}
+f et \(x \mapsto x f(1)\) continues coincident sur \(\mathbb{Q}\) et 
+\(\mathbb{Q}\) dense dans \(\mathbb{R}\) donc elles coincident sur \(\mathbb{R}\)\\ 
+
+\noindent \colorbox{green}{440.3}\\ 
+Soit \(x \in Ker (u-Id_E) \cap Im(u-Id_E)\)\\ 
+\underline{ie} \(u(x) = x\) et \(\exists t \in E\) tq \(x = u(t) - t\)\\ 
+Considérons \(u^k(x) = x\) et \(u^k(x) = u^{k+1}(t) - u^k(t)\)
+pour \(k \in \mathbb{N}\)
+\begin{align*}
+  \sum_{k=0}^{n-1}u^k(x) &= \sum_{k=0}^{n-1}x = nx \\ 
+                         &= \sum_{k=0}^{n-1} u^{k+1}(x) - u^k(x)\\ 
+                      nx &= u^n(t) - t \\ 
+                \forall n \in \mathbb{N}^* \indent x &= \frac{1}{n}(u^{n}(t) - t)
+\end{align*}
+\begin{align*}
+  ||x|| &= \frac{1}{n}||u^n(t) - t|| \\ 
+        &\leq \frac{1}{n} (||u^n(t)|| + ||t||)\\ 
+        &\leq \frac{2}{n}||t|| \\ 
+        &\xrightarrow[n \to +\infty]{} 0
+\end{align*}
+Donc par propriété de la norme, x = 0 \\ 
+Le théorème du rang permet ensuite de conclure \\ 
+
+
+
+
+
+
+
+\end{document}
+
